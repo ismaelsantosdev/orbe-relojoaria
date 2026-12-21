@@ -18,6 +18,7 @@
   /* Tela de carregamento: fica no mínimo o tempo da animação da marca
      e no máximo 5 s; sai quando a página e a fonte carregaram. */
   const loader = document.querySelector('.loader');
+  if (loader) document.documentElement.classList.add('is-loading');
   const loaderDone = new Promise((resolve) => {
     if (!loader) { document.documentElement.classList.remove('is-loading'); return resolve(); }
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
