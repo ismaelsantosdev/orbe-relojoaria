@@ -44,8 +44,45 @@
     "priceRange": "$$$"
   }
   </script>
+  <!-- a tela de carregamento só existe com JS; sem JS o site aparece direto -->
+  <script>document.documentElement.classList.add('js','is-loading')</script>
 </head>
 <body>
+  <!-- Tela de carregamento: o anel da marca se desenha e o ponto de cobre dá uma volta -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__mark">
+      <svg class="loader__svg" viewBox="0 0 120 120">
+        <circle class="loader__track" cx="60" cy="60" r="44"/>
+        <circle class="loader__ring" cx="60" cy="60" r="44" pathLength="100"/>
+        <g class="loader__ticks"><line class="loader__tick" x1="60.00" y1="29.00" x2="60.00" y2="22.00" style="animation-delay:0.20s"/><line class="loader__tick" x1="77.00" y1="30.56" x2="79.00" y2="27.09" style="animation-delay:0.55s"/><line class="loader__tick" x1="89.44" y1="43.00" x2="92.91" y2="41.00" style="animation-delay:0.67s"/><line class="loader__tick" x1="91.00" y1="60.00" x2="98.00" y2="60.00" style="animation-delay:0.75s"/><line class="loader__tick" x1="89.44" y1="77.00" x2="92.91" y2="79.00" style="animation-delay:0.81s"/><line class="loader__tick" x1="77.00" y1="89.44" x2="79.00" y2="92.91" style="animation-delay:0.86s"/><line class="loader__tick" x1="60.00" y1="91.00" x2="60.00" y2="98.00" style="animation-delay:0.91s"/><line class="loader__tick" x1="43.00" y1="89.44" x2="41.00" y2="92.91" style="animation-delay:0.97s"/><line class="loader__tick" x1="30.56" y1="77.00" x2="27.09" y2="79.00" style="animation-delay:1.03s"/><line class="loader__tick" x1="29.00" y1="60.00" x2="22.00" y2="60.00" style="animation-delay:1.11s"/><line class="loader__tick" x1="30.56" y1="43.00" x2="27.09" y2="41.00" style="animation-delay:1.22s"/><line class="loader__tick" x1="43.00" y1="30.56" x2="41.00" y2="27.09" style="animation-delay:1.39s"/></g>
+        <g class="loader__hands">
+          <line class="loader__hand loader__hand--h" id="ldH" x1="60" y1="60" x2="60" y2="42"/>
+          <line class="loader__hand loader__hand--m" id="ldM" x1="60" y1="60" x2="60" y2="30"/>
+          <circle class="loader__pin" cx="60" cy="60" r="1.8"/>
+        </g>
+        <g class="loader__orbit"><circle class="loader__dot" cx="104" cy="60" r="5"/></g>
+      </svg>
+      <span class="loader__word"><span>O</span><span>R</span><span>B</span><span>E</span></span>
+      <time class="loader__time" id="ldT">00:00:00</time>
+    </div>
+  </div>
+  <script>
+    // ponteiros e relógio digital da tela de carregamento com a hora real de quem visita
+    (function () {
+      var H = document.getElementById('ldH'), M = document.getElementById('ldM'), T = document.getElementById('ldT');
+      var p = function (n) { return (n < 10 ? '0' : '') + n; };
+      function tick() {
+        if (!document.body.contains(T)) return;
+        var d = new Date(), h = d.getHours(), m = d.getMinutes(), s = d.getSeconds();
+        H.setAttribute('transform', 'rotate(' + ((h % 12) * 30 + m * 0.5) + ' 60 60)');
+        M.setAttribute('transform', 'rotate(' + (m * 6 + s * 0.1) + ' 60 60)');
+        T.textContent = p(h) + ':' + p(m) + ':' + p(s);
+        T.setAttribute('datetime', T.textContent);
+        setTimeout(tick, 1000 - d.getMilliseconds());
+      }
+      tick();
+    })();
+  </script>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
   <!-- Relógio 3D: um único canvas, o relógio viaja entre os capítulos -->

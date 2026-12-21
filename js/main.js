@@ -15,6 +15,21 @@
   const hasGsap = !!(window.gsap && window.ScrollTrigger);
   const motion = hasGsap && !reduce;
 
+  /* Tela de carregamento: fica no mínimo o tempo da animação da marca
+     e no máximo 5 s; sai quando a página e a fonte carregaram. */
+  const loader = document.querySelector('.loader');
+  const loaderDone = new Promise((resolve) => {
+    if (!loader) { document.documentElement.classList.remove('is-loading'); return resolve(); }
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const loaded = new Promise((r) => (document.readyState === 'complete' ? r() : window.addEventListener('load', r, { once: true })));
+    Promise.race([Promise.all([loaded, document.fonts ? document.fonts.ready : null, wait(reduce ? 300 : 2700)]), wait(5000)]).then(() => {
+      loader.classList.add('is-done');
+      document.documentElement.classList.remove('is-loading');
+      setTimeout(() => loader.remove(), 1300);
+      setTimeout(resolve, reduce ? 0 : 450);
+    });
+  });
+
   const brl = (n) => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
   const waLink = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 
@@ -355,6 +370,7 @@
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
+    lenis.stop(); loaderDone.then(() => lenis.start());
   }
   function scrollToEl(el) {
     if (!el) return;
@@ -410,19 +426,22 @@
       SplitText.create(el, {
         type: 'lines', mask: 'lines', autoSplit: true,
         onSplit(self) {
-          return gsap.from(self.lines, {
-            yPercent: 115, duration: 1.5, ease: 'expo.out', stagger: .1, delay: inHero ? .25 : 0,
+          const tw = gsap.from(self.lines, {
+            yPercent: 115, duration: 1.5, ease: 'expo.out', stagger: .1, delay: inHero ? .25 : 0, paused: !!inHero,
             scrollTrigger: inHero ? null : { trigger: el, start: 'top 86%', once: true }
           });
+          if (inHero) loaderDone.then(() => tw.play());
+          return tw;
         }
       });
     });
 
     // entrada do hero: o grupo de botões entra inteiro (os dois sempre na mesma linha)
-    gsap.timeline({ defaults: { ease: 'expo.out', duration: 1.6 } })
+    const heroIn = gsap.timeline({ paused: true, defaults: { ease: 'expo.out', duration: 1.6 } })
       .fromTo('.hero__media img', { autoAlpha: 0, scale: 1.12 }, { autoAlpha: 1, scale: 1, duration: 2.8, ease: 'power3.out' }, 0)
       .from('.hero__foot', { autoAlpha: 0, y: 24 }, .75)
       .from('.header', { autoAlpha: 0, duration: 1.2 }, .5);
+    loaderDone.then(() => heroIn.play());
 
     // blocos de texto e listas
     gsap.utils.toArray('.essence .body, .metals, .specs, .models, .timeline, .svc-list, .acc, .quote, .faq__list, .form, .sum').forEach((el) => {
