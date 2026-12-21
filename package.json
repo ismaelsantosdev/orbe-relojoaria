@@ -1,0 +1,13 @@
+{
+  "name": "orbe-relojoaria",
+  "private": true,
+  "description": "Site conceito ORBE — relojoaria autoral fictícia (portfólio)",
+  "scripts": {
+    "build": "esbuild src/scene.js --bundle --minify --format=iife --target=es2020 --outfile=js/scene.js",
+    "dev": "python -m http.server 5173"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "^0.188.0"
+  }
+}

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ORBE — Relojoaria e relógios autorais sob encomenda em João Pessoa</title>
+  <meta name="description" content="ORBE é uma relojoaria autoral (projeto conceito) em João Pessoa-PB: relógios de tiragem curta montados sob encomenda, configurador 3D online, atendimento privado e revisão agendada pelo WhatsApp.">
+  <meta name="author" content="Ismael Santos">
+  <meta name="theme-color" content="#070B14">
+  <link rel="canonical" href="https://ismaelsantosdev.github.io/orbe-relojoaria/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="ORBE — Relógios autorais sob encomenda em João Pessoa">
+  <meta property="og:description" content="Monte seu relógio em 3D, veja o preço ao vivo e peça pelo WhatsApp. Projeto conceito de Ismael Santos.">
+  <meta property="og:image" content="https://ismaelsantosdev.github.io/orbe-relojoaria/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/lenis.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "ORBE — Relojoaria Autoral (projeto conceito)",
+    "description": "Relojoaria fictícia criada para portfólio: relógios autorais de tiragem curta sob encomenda em João Pessoa-PB.",
+    "image": "assets/og.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. do Atelier, 100 (endereço fictício)",
+      "addressLocality": "João Pessoa",
+      "addressRegion": "PB",
+      "addressCountry": "BR"
+    },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "10:00",
+      "closes": "18:00"
+    }],
+    "priceRange": "$$$"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Relógio 3D: um único canvas, o relógio viaja entre os capítulos -->
+  <canvas class="stage3d" id="stage3d" aria-hidden="true"></canvas>
+
+  <header class="header">
+    <a class="brand" href="#inicio" aria-label="ORBE, voltar ao início">ORBE</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#colecoes">Coleções</a>
+      <a href="#configurador">Configurar</a>
+      <a href="#atelier">Atelier</a>
+      <a href="#revisao">Revisão</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <a class="header__cta" href="#agendar">Atendimento privado</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <ul>
+      <li><a href="#colecoes">Coleções</a></li>
+      <li><a href="#configurador">Configurar</a></li>
+      <li><a href="#movimento">Movimento</a></li>
+      <li><a href="#atelier">Atelier</a></li>
+      <li><a href="#revisao">Revisão</a></li>
+      <li><a href="#faq">Dúvidas</a></li>
+      <li><a href="#agendar">Atendimento privado</a></li>
+    </ul>
+  </div>
+
+  <nav class="dots" aria-label="Capítulos">
+    <a href="#inicio" data-dot="inicio"><span>Início</span></a>
+    <a href="#essencia" data-dot="essencia"><span>Essência</span></a>
+    <a href="#colecoes" data-dot="colecoes"><span>Coleções</span></a>
+    <a href="#filme" data-dot="filme"><span>De perto</span></a>
+    <a href="#configurador" data-dot="configurador"><span>Configurar</span></a>
+    <a href="#movimento" data-dot="movimento"><span>Movimento</span></a>
+    <a href="#atelier" data-dot="atelier"><span>Atelier</span></a>
+    <a href="#agendar" data-dot="agendar"><span>Agendar</span></a>
+  </nav>
+
+  <main id="conteudo">
+
+    <!-- 01 · Hero -->
+    <section class="hero" id="inicio" data-chapter="inicio" aria-labelledby="hero-title">
+      <figure class="hero__media">
+        <img src="assets/media/hero-watch.webp" srcset="assets/media/hero-watch-sm.webp 900w, assets/media/hero-watch.webp 1536w" sizes="100vw" alt="Relógio ORBE em aço, mostrador azul-noite raiado e pulseira de couro marrom com costura marfim" width="1536" height="1024" fetchpriority="high">
+      </figure>
+      <div class="hero__copy">
+        <h1 class="display" id="hero-title" data-split>O tempo, montado<br>à sua medida.</h1>
+        <div class="hero__foot">
+          <p class="lead">Relojoaria autoral em João Pessoa. Relógios de tiragem curta, montados à mão um a um, depois que você escolhe cada detalhe.</p>
+          <div class="cta">
+            <a class="btn btn--solid" href="#configurador">Configurar meu relógio</a>
+            <a class="btn btn--line" href="#colecoes">Ver coleções</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · Essência: o relógio vai para a esquerda e troca de metal ao vivo -->
+    <section class="essence" id="essencia" data-chapter="essencia" aria-labelledby="essence-title">
+      <figure class="essence__photo">
+        <img src="assets/media/essence-watch.webp" srcset="assets/media/essence-watch-sm.webp 900w, assets/media/essence-watch.webp 1024w" sizes="(max-width: 900px) 90vw, 40vw" alt="Relógio ORBE em ouro rosé com mostrador marfim e pulseira de couro marrom costurada à mão" width="1024" height="1280" loading="lazy">
+      </figure>
+      <div class="essence__copy">
+        <h2 class="h2" id="essence-title" data-split>Feito para uma pessoa só.</h2>
+        <p class="body">Não temos estoque nem vitrine cheia. Cada ORBE nasce de uma conversa: o metal que combina com você, o mostrador que você vai olhar todo dia, a frase que só você vai ler no fundo da caixa.</p>
+        <p class="metals__label">Veja cada metal no configurador 3D</p>
+        <div class="metals" role="group" aria-label="Abrir o configurador com o metal escolhido">
+          <button type="button" data-metal="aco"><i style="--m:#cfd3d8"></i>Aço</button>
+          <button type="button" data-metal="titanio"><i style="--m:#9e9a93"></i>Titânio</button>
+          <button type="button" data-metal="rose"><i style="--m:#e1a98a"></i>Ouro rosé</button>
+          <button type="button" data-metal="ceramica"><i style="--m:#16161a"></i>Cerâmica</button>
+        </div>
+        <dl class="specs">
+          <div><dt>Calibre</dt><dd>ORB-01</dd></div>
+          <div><dt>Frequência</dt><dd>28.800 a/h</dd></div>
+          <div><dt>Reserva</dt><dd>72 h</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 03 · Coleções -->
+    <section class="collections" id="colecoes" data-chapter="colecoes" aria-labelledby="coll-title">
+      <header class="sec-head">
+        <h2 class="h2" id="coll-title" data-split>Três coleções, um ponto de partida.</h2>
+      </header>
+      <div class="coll-track">
+        <article class="coll" data-coll="mare">
+          <div class="coll__img"><img src="assets/media/models/mare-300.webp" alt="" data-shot width="640" height="800"></div>
+          <div class="coll__txt">
+            <p class="coll__n">01</p>
+            <h3 class="h3">Maré</h3>
+            <p class="body">Mergulhador com luneta giratória, coroa rosqueada e 300 m de vedação. Feito para o mar daqui.</p>
+            <ul class="models" data-models="mare"></ul>
+          </div>
+        </article>
+        <article class="coll" data-coll="eclipse">
+          <div class="coll__img"><img src="assets/media/models/eclipse-lunar.webp" alt="" data-shot width="640" height="800"></div>
+          <div class="coll__txt">
+            <p class="coll__n">02</p>
+            <h3 class="h3">Eclipse</h3>
+            <p class="body">Cronógrafo de dois contadores, para medir o que importa: um treino, um voo, um forno.</p>
+            <ul class="models" data-models="eclipse"></ul>
+          </div>
+        </article>
+        <article class="coll" data-coll="meridiano">
+          <div class="coll__img"><img src="assets/media/models/meridiano-36.webp" alt="" data-shot width="640" height="800"></div>
+          <div class="coll__txt">
+            <p class="coll__n">03</p>
+            <h3 class="h3">Meridiano</h3>
+            <p class="body">Três ponteiros e data. O relógio de todo dia, na medida do seu pulso.</p>
+            <ul class="models" data-models="meridiano"></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 · Filme macro -->
+    <section class="film" id="filme" data-chapter="filme" aria-labelledby="film-title">
+      <div class="film__frame">
+        <video class="film__video" id="filmVideo" muted loop playsinline preload="none" poster="assets/media/macro-poster.jpg" aria-label="Filme em close dos detalhes de um relógio ORBE: mostrador raiado, coroa serrilhada, movimento e polimento da caixa">
+          <source src="assets/media/macro-film-sm.mp4" type="video/mp4" media="(max-width: 800px)">
+          <source src="assets/media/macro-film.mp4" type="video/mp4">
+        </video>
+        <div class="film__shade" aria-hidden="true"></div>
+        <div class="film__copy">
+          <h2 class="display display--md" id="film-title" data-split>Visto de perto,<br>sem esconder nada.</h2>
+          <div class="film__row">
+            <p class="stat"><strong>0,01 mm</strong><span>tolerância de ajuste</span></p>
+            <button class="btn btn--glass" type="button" id="filmBtn" aria-pressed="false">Pausar filme</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Configurador -->
+    <section class="config" id="configurador" data-chapter="configurador" aria-labelledby="cfg-title">
+      <div class="config__stage">
+        <div class="config__watch" data-watch-slot data-rot="-8,-18,-6" data-drag id="cfgSlot" role="img" aria-label="Prévia 3D do relógio configurado"></div>
+        <div class="config__tools">
+          <button class="chip" type="button" id="flipBtn" aria-pressed="false">Ver fundo da caixa</button>
+          <span class="config__drag" aria-hidden="true">Arraste para girar</span>
+        </div>
+        <p class="config__fallback" hidden>Prévia 3D indisponível neste navegador. As escolhas e o preço continuam funcionando.</p>
+      </div>
+
+      <div class="config__panel">
+        <h2 class="h2" id="cfg-title">Monte o seu ORBE.</h2>
+
+        <form id="cfgForm" class="cfg" novalidate>
+          <fieldset class="opt">
+            <legend>Modelo</legend>
+            <div class="seg">
+              <label><input type="radio" name="model" value="classico" checked><span>Clássico</span></label>
+              <label><input type="radio" name="model" value="mergulhador"><span>Mergulhador</span></label>
+              <label><input type="radio" name="model" value="cronografo"><span>Cronógrafo</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="opt">
+            <legend>Caixa <output data-val="case">Aço</output></legend>
+            <div class="sw">
+              <label><input type="radio" name="case" value="aco" checked><span style="--c:#cfd3d8" aria-hidden="true"></span><em>Aço · incluso</em></label>
+              <label><input type="radio" name="case" value="titanio"><span style="--c:#9e9a93" aria-hidden="true"></span><em>Titânio · +R$ 900</em></label>
+              <label><input type="radio" name="case" value="ceramica"><span style="--c:#16161a" aria-hidden="true"></span><em>Cerâmica preta · +R$ 1.400</em></label>
+              <label><input type="radio" name="case" value="rose"><span style="--c:#e1a98a" aria-hidden="true"></span><em>Ouro rosé · +R$ 6.500</em></label>
+            </div>
+          </fieldset>
+          <fieldset class="opt">
+            <legend>Mostrador <output data-val="dial">Azul-noite</output></legend>
+            <div class="sw">
+              <label><input type="radio" name="dial" value="azul" checked><span style="--c:#1f3b7a" aria-hidden="true"></span><em>Azul-noite</em></label>
+              <label><input type="radio" name="dial" value="marfim"><span style="--c:#f1eadb" aria-hidden="true"></span><em>Marfim</em></label>
+              <label><input type="radio" name="dial" value="verde"><span style="--c:#24573f" aria-hidden="true"></span><em>Verde-garrafa</em></label>
+              <label><input type="radio" name="dial" value="preto"><span style="--c:#1c1c1f" aria-hidden="true"></span><em>Preto fosco</em></label>
+            </div>
+          </fieldset>
+          <fieldset class="opt">
+            <legend>Pulseira <output data-val="strap">Couro italiano</output></legend>
+            <div class="seg seg--4">
+              <label><input type="radio" name="strap" value="couro" checked><span>Couro<small>incluso</small></span></label>
+              <label><input type="radio" name="strap" value="borracha"><span>Borracha<small>+R$ 350</small></span></label>
+              <label><input type="radio" name="strap" value="nato"><span>NATO<small>+R$ 480</small></span></label>
+              <label><input type="radio" name="strap" value="aco"><span>Aço<small>+R$ 1.200</small></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="opt">
+            <legend>Tamanho</legend>
+            <div class="seg">
+              <label><input type="radio" name="size" value="36"><span>36 mm</span></label>
+              <label><input type="radio" name="size" value="39"><span>39 mm</span></label>
+              <label><input type="radio" name="size" value="42" checked><span>42 mm</span></label>
+            </div>
+          </fieldset>
+          <div class="opt">
+            <label class="opt__lbl" for="engrave">Gravação no fundo <span id="engraveCount">0/24</span></label>
+            <input class="field" id="engrave" name="engrave" type="text" maxlength="24" placeholder="Ex.: Para o Davi, 2026" autocomplete="off">
+            <p class="note">+R$ 180 · aparece no 3D enquanto você digita.</p>
+          </div>
+        </form>
+
+        <div class="sum" aria-live="polite">
+          <p class="sum__piece" id="cfgPiece"></p>
+          <div class="sum__row">
+            <p class="sum__price"><output id="cfgTotal">R$ 4.900</output></p>
+            <dl class="sum__meta">
+              <div><dt>Prazo</dt><dd id="cfgTime"></dd></div>
+              <div><dt>Parcelas</dt><dd id="cfgInst"></dd></div>
+            </dl>
+          </div>
+          <a class="btn btn--solid btn--wide" id="cfgWhats" href="#" target="_blank" rel="noopener">Pedir este relógio no WhatsApp</a>
+          <p class="note">Valores de conceito. O pedido abre uma conversa: nada é cobrado aqui.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · Movimento -->
+    <section class="movement" id="movimento" data-chapter="movimento" aria-labelledby="mv-title">
+      <div class="movement__copy">
+        <h2 class="display display--md" id="mv-title" data-split>O tempo,<br>por dentro.</h2>
+        <p class="body">O calibre ORB-01 é automático, com rotor em tom de ouro rosé visível pelo fundo de safira. Cada movimento é desmontado, limpo, lubrificado e regulado na nossa bancada antes de entrar na caixa.</p>
+        <dl class="specs specs--col">
+          <div><dt>Frequência</dt><dd>28.800 alternâncias/h</dd></div>
+          <div><dt>Reserva de marcha</dt><dd>72 horas</dd></div>
+          <div><dt>Regulagem</dt><dd>5 posições</dd></div>
+        </dl>
+      </div>
+      <div class="movement__art">
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 200 200"><defs><path id="sealPath" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs>
+            <text><textPath href="#sealPath">RESERVA DE MARCHA · RESERVA DE MARCHA · RESERVA DE MARCHA ·</textPath></text></svg>
+          <strong>72<small>h</small></strong>
+        </div>
+        <figure class="movement__photo"><img src="assets/media/movement.webp" srcset="assets/media/movement-sm.webp 900w, assets/media/movement.webp 1536w" sizes="(max-width: 900px) 100vw, 55vw" alt="Movimento automático visto pelo fundo de safira: rotor em tom de ouro rosé, pontes com listras e rubis" loading="lazy" width="1536" height="1024"></figure>
+      </div>
+    </section>
+
+    <!-- 07 · Atelier (claro) -->
+    <section class="atelier" id="atelier" data-chapter="atelier" data-theme="light" aria-labelledby="at-title">
+      <p class="atelier__year" aria-hidden="true">2026</p>
+      <div class="atelier__head">
+        <h2 class="display display--md" id="at-title" data-split>Uma bancada,<br>duas mãos.</h2>
+      </div>
+      <figure class="atelier__circle"><img src="assets/media/atelier-hands.webp" srcset="assets/media/atelier-hands-sm.webp 900w, assets/media/atelier-hands.webp 1536w" sizes="(max-width: 900px) 90vw, 42vw" alt="Mãos de relojoeiro montando um movimento com pinça sob a luz de uma luminária" loading="lazy" width="1536" height="1024"></figure>
+      <div class="atelier__txt">
+        <p class="body">Em João Pessoa, numa sala com luz de janela e cheiro de óleo fino. Montamos poucos relógios por mês, porque cada um passa pelas mesmas mãos do começo ao fim: do desenho à última volta do parafuso.</p>
+        <ol class="timeline">
+          <li><strong>Desenho</strong><span>proporções no papel, com você</span></li>
+          <li><strong>Montagem</strong><span>movimento, mostrador, ponteiros</span></li>
+          <li><strong>Ajuste</strong><span>regulagem e teste de vedação</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 08 · Detalhes: lista numerada com imagem por item -->
+    <section class="details" id="detalhes" data-chapter="atelier" data-theme="light" aria-labelledby="dt-title">
+      <div class="details__media" aria-hidden="true">
+        <img src="assets/media/bezel.webp" alt="" class="is-on" data-detail-img="0" width="1024" height="1024" loading="lazy">
+        <img src="assets/media/macro-crown.webp" alt="" data-detail-img="1" width="1536" height="1024" loading="lazy">
+        <img src="assets/media/strap-stitch.webp" alt="" data-detail-img="2" width="1024" height="1280" loading="lazy">
+        <img src="assets/media/case-polish.webp" alt="" data-detail-img="3" width="1024" height="1280" loading="lazy">
+      </div>
+      <div class="details__list">
+        <h2 class="h2" id="dt-title" data-split>Cada peça, à vista.</h2>
+        <div class="acc" data-acc>
+          <div class="acc__item is-open">
+            <h3><button type="button" aria-expanded="true" aria-controls="acc-0" id="acc-b0"><span>01</span>Luneta em cerâmica</button></h3>
+            <div class="acc__body" id="acc-0" role="region" aria-labelledby="acc-b0"><p>Escala de minutos gravada e preenchida, que não desbota no sol nem risca no dia a dia. Gira só num sentido, como pede um mergulho.</p></div>
+          </div>
+          <div class="acc__item">
+            <h3><button type="button" aria-expanded="false" aria-controls="acc-1" id="acc-b1"><span>02</span>Coroa serrilhada</button></h3>
+            <div class="acc__body" id="acc-1" role="region" aria-labelledby="acc-b1" hidden><p>Serrilha fina para dar corda com a ponta dos dedos. No Mergulhador, ela é rosqueada e protegida pelos ombros da caixa.</p></div>
+          </div>
+          <div class="acc__item">
+            <h3><button type="button" aria-expanded="false" aria-controls="acc-2" id="acc-b2"><span>03</span>Couro costurado à mão</button></h3>
+            <div class="acc__body" id="acc-2" role="region" aria-labelledby="acc-b2" hidden><p>Couro italiano com ponto selado e linha encerada. Leva uma tarde por pulseira e fica mais bonito com o uso.</p></div>
+          </div>
+          <div class="acc__item">
+            <h3><button type="button" aria-expanded="false" aria-controls="acc-3" id="acc-b3"><span>04</span>Polimento alternado</button></h3>
+            <div class="acc__body" id="acc-3" role="region" aria-labelledby="acc-b3" hidden><p>Faces escovadas e chanfros espelhados, feitos na roda de algodão. É esse contraste que faz a caixa brilhar só quando a luz bate certo.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · Sob encomenda -->
+    <section class="steps" id="encomenda" data-chapter="atelier" aria-labelledby="st-title">
+      <header class="sec-head">
+        <h2 class="h2" id="st-title" data-split>Sob encomenda, do primeiro café ao pulso.</h2>
+      </header>
+      <ol class="steps__list">
+        <li><span class="steps__n">01</span><h3>Conversa</h3><p>Presencial ou por vídeo. Entendemos sua rotina, seu pulso e o que o relógio precisa marcar.</p></li>
+        <li><span class="steps__n">02</span><h3>Aprovação</h3><p>Você recebe a configuração final com preço e prazo por escrito. Só seguimos com o seu sim.</p></li>
+        <li><span class="steps__n">03</span><h3>Montagem</h3><p>De 25 a 50 dias úteis na bancada, com fotos das etapas pelo WhatsApp.</p></li>
+        <li><span class="steps__n">04</span><h3>Entrega</h3><p>Em mãos no atelier ou com seguro para qualquer cidade do Brasil, com certificado e estojo.</p></li>
+      </ol>
+    </section>
+
+    <!-- 10 · Revisão -->
+    <section class="service" id="revisao" data-chapter="atelier" aria-labelledby="sv-title">
+      <div class="service__copy">
+        <h2 class="h2" id="sv-title" data-split>Revisão: seu relógio volta como saiu.</h2>
+        <p class="body">Revisão e manutenção para ORBE e também para automáticos de outras marcas. Diga o que precisa e combinamos o dia pelo WhatsApp.</p>
+        <ul class="svc-list">
+          <li><span>Revisão completa</span><span>a cada 4 a 5 anos</span></li>
+          <li><span>Teste de vedação</span><span>uma vez por ano</span></li>
+          <li><span>Polimento da caixa</span><span>quando quiser</span></li>
+          <li><span>Troca de pulseira</span><span>na hora</span></li>
+        </ul>
+      </div>
+      <form class="form" id="svcForm" novalidate>
+        <fieldset class="opt">
+          <legend>Serviço</legend>
+          <div class="seg seg--2">
+            <label><input type="radio" name="svc" value="Revisão completa" checked><span>Revisão completa</span></label>
+            <label><input type="radio" name="svc" value="Teste de vedação"><span>Teste de vedação</span></label>
+            <label><input type="radio" name="svc" value="Polimento"><span>Polimento</span></label>
+            <label><input type="radio" name="svc" value="Troca de pulseira"><span>Troca de pulseira</span></label>
+          </div>
+        </fieldset>
+        <div class="opt">
+          <label class="opt__lbl" for="svcBrand">Marca e modelo do relógio</label>
+          <input class="field" id="svcBrand" type="text" autocomplete="off" placeholder="Ex.: ORBE Maré 300">
+          <p class="err" id="svcBrandErr" hidden>Conte qual relógio vamos receber.</p>
+        </div>
+        <div class="opt">
+          <label class="opt__lbl" for="svcName">Seu nome</label>
+          <input class="field" id="svcName" type="text" autocomplete="name">
+          <p class="err" id="svcNameErr" hidden>Escreva seu nome para a mensagem.</p>
+        </div>
+        <button class="btn btn--solid btn--wide" type="submit">Agendar revisão no WhatsApp</button>
+      </form>
+    </section>
+
+    <!-- 11 · Depoimentos (ilustrativos) -->
+    <section class="quotes" id="depoimentos" data-chapter="atelier" aria-labelledby="qt-title">
+      <header class="sec-head">
+        <h2 class="h2" id="qt-title">Palavras de pulso.</h2>
+        <p class="note">Depoimentos ilustrativos, escritos para este projeto conceito.</p>
+      </header>
+      <div class="quotes__list">
+        <figure class="quote"><blockquote><p>“Pedi a data do nascimento da minha filha no fundo. Ninguém vê, e é por isso que eu gosto.”</p></blockquote><figcaption>Rafael M.<span>Meridiano 39 · ilustrativo</span></figcaption></figure>
+        <figure class="quote"><blockquote><p>“Mergulho em Picãozinho todo verão. O Maré volta do mar e vai direto pro escritório.”</p></blockquote><figcaption>Lívia A.<span>Maré 300 · ilustrativo</span></figcaption></figure>
+        <figure class="quote"><blockquote><p>“Fiz a conversa por vídeo, de Recife. Recebi as fotos da montagem e chorei um pouco, confesso.”</p></blockquote><figcaption>Caio T.<span>Eclipse Cobre · ilustrativo</span></figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 12 · FAQ (claro) -->
+    <section class="faq" id="faq" data-chapter="atelier" data-theme="light" aria-labelledby="faq-title">
+      <h2 class="h2" id="faq-title">Antes de encomendar.</h2>
+      <div class="faq__list">
+        <details class="qa"><summary>Quanto tempo leva a montagem?<i aria-hidden="true"></i></summary><p>Entre 25 e 50 dias úteis, conforme modelo e material. O prazo exato fica escrito na aprovação, antes de começarmos. (Prazos de conceito.)</p></details>
+        <details class="qa"><summary>Qual é a garantia?<i aria-hidden="true"></i></summary><p>Cada peça sai com certificado e garantia de fabricação. Neste projeto conceito, os termos são ilustrativos.</p></details>
+        <details class="qa"><summary>Posso mergulhar com ele?<i aria-hidden="true"></i></summary><p>O Mergulhador foi pensado para mergulho, com coroa rosqueada. Clássico e Cronógrafo aguentam chuva e mãos lavadas, não piscina. A vedação é testada na entrega e em cada revisão.</p></details>
+        <details class="qa"><summary>De quanto em quanto tempo faço revisão?<i aria-hidden="true"></i></summary><p>Para automáticos, a recomendação usual é uma revisão completa a cada 4 ou 5 anos, e um teste de vedação por ano se você entra na água.</p></details>
+        <details class="qa"><summary>Como funciona o pagamento?<i aria-hidden="true"></i></summary><p>Sinal na aprovação e o restante na entrega, por Pix ou cartão. O parcelamento mostrado no configurador é ilustrativo.</p></details>
+        <details class="qa"><summary>Moro fora de João Pessoa. Posso encomendar?<i aria-hidden="true"></i></summary><p>Sim. A conversa acontece por vídeo, a aprovação pelo WhatsApp e a entrega vai com seguro para qualquer cidade do Brasil.</p></details>
+      </div>
+    </section>
+
+    <!-- 13 · Atendimento privado -->
+    <section class="booking" id="agendar" data-chapter="agendar" aria-labelledby="bk-title">
+      <div class="booking__copy">
+        <h2 class="h2" id="bk-title" data-split>Atendimento privado: uma hora só sua.</h2>
+        <p class="body">No atelier, experimente as caixas no pulso, veja os mostradores na luz do dia e saia com a configuração pronta. Também atendemos por vídeo.</p>
+        <p class="note">Terça a sábado, das 10h às 18h. Endereço fictício.</p>
+      </div>
+      <form class="form" id="bkForm" novalidate>
+        <fieldset class="opt">
+          <legend>Dia <span class="note" id="bkHint"></span></legend>
+          <div class="bk__days" id="bkDays"></div>
+        </fieldset>
+        <fieldset class="opt">
+          <legend>Horário</legend>
+          <div class="bk__times" id="bkTimes"></div>
+          <p class="err" id="bkSlotErr" hidden>Escolha um dia e um horário livre.</p>
+        </fieldset>
+        <fieldset class="opt">
+          <legend>Formato</legend>
+          <div class="seg seg--2">
+            <label><input type="radio" name="mode" value="No atelier" checked><span>No atelier</span></label>
+            <label><input type="radio" name="mode" value="Por vídeo"><span>Por vídeo</span></label>
+          </div>
+        </fieldset>
+        <div class="form__row">
+          <div class="opt">
+            <label class="opt__lbl" for="bkName">Nome</label>
+            <input class="field" id="bkName" type="text" autocomplete="name">
+            <p class="err" id="bkNameErr" hidden>Escreva seu nome.</p>
+          </div>
+          <div class="opt">
+            <label class="opt__lbl" for="bkPhone">WhatsApp</label>
+            <input class="field" id="bkPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(83) 9 0000-0000">
+            <p class="err" id="bkPhoneErr" hidden>Informe um número com DDD.</p>
+          </div>
+        </div>
+        <button class="btn btn--solid btn--wide" type="submit">Reservar horário</button>
+        <div class="bk__ok" id="bkConfirm" tabindex="-1" hidden>
+          <p class="eyebrow">Horário separado</p>
+          <pre id="bkMsg"></pre>
+          <a class="btn btn--solid" id="bkWhats" href="#" target="_blank" rel="noopener">Confirmar no WhatsApp</a>
+        </div>
+      </form>
+    </section>
+
+    <!-- 14 · Final: o relógio que você montou volta ao centro -->
+    <section class="finale" id="final" data-chapter="agendar" aria-labelledby="fn-title">
+      <figure class="finale__media">
+        <img src="assets/media/finale-bench.webp" srcset="assets/media/finale-bench-sm.webp 900w, assets/media/finale-bench.webp 1536w" sizes="100vw" alt="Relógio ORBE pronto sobre a bancada do relojoeiro, ao lado de pinça, lupa e uma luminária acesa" width="1536" height="1024" loading="lazy">
+      </figure>
+      <div class="finale__copy">
+        <h2 class="display" id="fn-title" data-split>Seu tempo começa<br>na bancada.</h2>
+        <div class="cta cta--center">
+          <a class="btn btn--solid" href="#configurador">Configurar meu relógio</a>
+          <a class="btn btn--line" href="#agendar">Atendimento privado</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <p class="footer__brand">ORBE</p>
+      <ul>
+        <li><a href="#colecoes">Coleções</a></li>
+        <li><a href="#configurador">Configurar</a></li>
+        <li><a href="#revisao">Revisão</a></li>
+        <li><a href="#agendar">Atendimento privado</a></li>
+        <li><a href="#" data-whats="Olá, ORBE! Quero conversar sobre um relógio.">WhatsApp</a></li>
+      </ul>
+      <address>Av. do Atelier, 100 · João Pessoa, PB<br>Terça a sábado, 10h–18h<br><small>(endereço fictício)</small></address>
+    </div>
+    <div class="footer__bottom">
+      <p class="seal-tag">Projeto conceito</p>
+      <p>Marca fictícia. Projeto conceito criado por Ismael Santos para portfólio. Imagens de detalhe geradas por IA; relógio em 3D.</p>
+      <a href="https://www.instagram.com/ismaelsantos.dev/" target="_blank" rel="noopener">@ismaelsantos.dev</a>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/SplitText.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="js/scene.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
