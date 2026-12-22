@@ -19,7 +19,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/vendor/lenis.css">
-  <link rel="stylesheet" href="css/styles.css?v=2">
+  <link rel="stylesheet" href="css/styles.css?v=3">
 
   <script type="application/ld+json">
   {
@@ -49,12 +49,12 @@
 </head>
 <body>
   <!-- Tela de carregamento: o anel da marca se desenha e o ponto de cobre dá uma volta -->
-  <div class="loader" aria-hidden="true">
+  <div class="loader" id="loader" aria-hidden="true">
     <div class="loader__mark">
       <svg class="loader__svg" viewBox="0 0 120 120">
         <circle class="loader__track" cx="60" cy="60" r="44"/>
         <circle class="loader__ring" cx="60" cy="60" r="44" pathLength="100"/>
-        <g class="loader__ticks"><line class="loader__tick" x1="60.00" y1="29.00" x2="60.00" y2="22.00" style="animation-delay:0.20s"/><line class="loader__tick" x1="77.00" y1="30.56" x2="79.00" y2="27.09" style="animation-delay:0.55s"/><line class="loader__tick" x1="89.44" y1="43.00" x2="92.91" y2="41.00" style="animation-delay:0.67s"/><line class="loader__tick" x1="91.00" y1="60.00" x2="98.00" y2="60.00" style="animation-delay:0.75s"/><line class="loader__tick" x1="89.44" y1="77.00" x2="92.91" y2="79.00" style="animation-delay:0.81s"/><line class="loader__tick" x1="77.00" y1="89.44" x2="79.00" y2="92.91" style="animation-delay:0.86s"/><line class="loader__tick" x1="60.00" y1="91.00" x2="60.00" y2="98.00" style="animation-delay:0.91s"/><line class="loader__tick" x1="43.00" y1="89.44" x2="41.00" y2="92.91" style="animation-delay:0.97s"/><line class="loader__tick" x1="30.56" y1="77.00" x2="27.09" y2="79.00" style="animation-delay:1.03s"/><line class="loader__tick" x1="29.00" y1="60.00" x2="22.00" y2="60.00" style="animation-delay:1.11s"/><line class="loader__tick" x1="30.56" y1="43.00" x2="27.09" y2="41.00" style="animation-delay:1.22s"/><line class="loader__tick" x1="43.00" y1="30.56" x2="41.00" y2="27.09" style="animation-delay:1.39s"/></g>
+        <g class="loader__ticks"><line class="loader__tick" x1="60.00" y1="29.00" x2="60.00" y2="22.00" style="animation-delay:0.11s"/><line class="loader__tick" x1="77.00" y1="30.56" x2="79.00" y2="27.09" style="animation-delay:0.30s"/><line class="loader__tick" x1="89.44" y1="43.00" x2="92.91" y2="41.00" style="animation-delay:0.37s"/><line class="loader__tick" x1="91.00" y1="60.00" x2="98.00" y2="60.00" style="animation-delay:0.41s"/><line class="loader__tick" x1="89.44" y1="77.00" x2="92.91" y2="79.00" style="animation-delay:0.45s"/><line class="loader__tick" x1="77.00" y1="89.44" x2="79.00" y2="92.91" style="animation-delay:0.47s"/><line class="loader__tick" x1="60.00" y1="91.00" x2="60.00" y2="98.00" style="animation-delay:0.50s"/><line class="loader__tick" x1="43.00" y1="89.44" x2="41.00" y2="92.91" style="animation-delay:0.53s"/><line class="loader__tick" x1="30.56" y1="77.00" x2="27.09" y2="79.00" style="animation-delay:0.57s"/><line class="loader__tick" x1="29.00" y1="60.00" x2="22.00" y2="60.00" style="animation-delay:0.61s"/><line class="loader__tick" x1="30.56" y1="43.00" x2="27.09" y2="41.00" style="animation-delay:0.67s"/><line class="loader__tick" x1="43.00" y1="30.56" x2="41.00" y2="27.09" style="animation-delay:0.76s"/></g>
         <g class="loader__hands">
           <line class="loader__hand loader__hand--h" id="ldH" x1="60" y1="60" x2="60" y2="42"/>
           <line class="loader__hand loader__hand--m" id="ldM" x1="60" y1="60" x2="60" y2="30"/>
@@ -64,6 +64,8 @@
       </svg>
       <span class="loader__word"><span>O</span><span>R</span><span>B</span><span>E</span></span>
       <time class="loader__time" id="ldT">00:00:00</time>
+      <span class="loader__bar"><i id="ldBar"></i></span>
+      <span class="loader__skip">Clique para pular</span>
     </div>
   </div>
   <script>
@@ -81,6 +83,32 @@
         setTimeout(tick, 1000 - d.getMilliseconds());
       }
       tick();
+
+      // progresso e saída: no máximo ~1,5 s contando a transição, ou antes com um clique ou tecla
+      var L = document.getElementById('loader'), B = document.getElementById('ldBar'), root = document.documentElement;
+      var MIN = 800, MAX = 1000, t0 = performance.now(), over = false, resolve;
+      window.ORBE_LOADED = new Promise(function (r) { resolve = r; });
+      root.classList.add('is-loading');
+      function finish() {
+        if (over) return; over = true;
+        B.style.transform = 'scaleX(1)';
+        L.classList.add('is-done'); root.classList.remove('is-loading');
+        window.removeEventListener('keydown', finish);
+        window.ORBE_LOADED.done = true;
+        setTimeout(function () { L.remove(); }, 700);
+        setTimeout(resolve, 120);
+      }
+      function step() {
+        if (over) return;
+        var t = performance.now() - t0, ready = document.readyState === 'complete';
+        B.style.transform = 'scaleX(' + Math.min(1, t / (ready ? MIN : MAX)).toFixed(3) + ')';
+        if (t >= MAX || (ready && t >= MIN)) return finish();
+        requestAnimationFrame(step);
+      }
+      L.addEventListener('click', finish);
+      window.addEventListener('keydown', finish);
+      setTimeout(finish, MAX + 20); // garante a saída mesmo com a aba em segundo plano
+      step();
     })();
   </script>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -90,6 +118,7 @@
 
   <header class="header">
     <a class="brand" href="#inicio" aria-label="ORBE, voltar ao início">ORBE</a>
+    <span class="seal-tag seal-tag--sm">Projeto conceito</span>
     <nav class="nav" aria-label="Principal">
       <a href="#colecoes">Coleções</a>
       <a href="#configurador">Configurar</a>
@@ -129,10 +158,10 @@
     <!-- 01 · Hero -->
     <section class="hero" id="inicio" data-chapter="inicio" aria-labelledby="hero-title">
       <figure class="hero__media">
-        <img src="assets/media/hero-watch.webp" srcset="assets/media/hero-watch-sm.webp 900w, assets/media/hero-watch.webp 1536w" sizes="100vw" alt="Relógio ORBE em aço, mostrador azul-noite raiado e pulseira de couro marrom com costura marfim" width="1536" height="1024" fetchpriority="high">
+        <img src="assets/media/hero-watch.webp?v=3" srcset="assets/media/hero-watch-sm.webp?v=3 900w, assets/media/hero-watch.webp?v=3 1536w" sizes="100vw" alt="Relógio ORBE em aço, mostrador azul-noite raiado e pulseira de couro marrom com costura marfim" width="1536" height="1024" fetchpriority="high">
       </figure>
       <div class="hero__copy">
-        <h1 class="display" id="hero-title" data-split>O tempo, montado<br>à sua medida.</h1>
+        <h1 class="display" id="hero-title" data-split>O tempo, montado <br>à sua medida.</h1>
         <div class="hero__foot">
           <p class="lead">Relojoaria autoral em João Pessoa. Relógios de tiragem curta, montados à mão um a um, depois que você escolhe cada detalhe.</p>
           <div class="cta">
@@ -146,7 +175,7 @@
     <!-- 02 · Essência: o relógio vai para a esquerda e troca de metal ao vivo -->
     <section class="essence" id="essencia" data-chapter="essencia" aria-labelledby="essence-title">
       <figure class="essence__photo">
-        <img src="assets/media/essence-watch.webp" srcset="assets/media/essence-watch-sm.webp 900w, assets/media/essence-watch.webp 1024w" sizes="(max-width: 900px) 90vw, 40vw" alt="Relógio ORBE em ouro rosé com mostrador marfim e pulseira de couro marrom costurada à mão" width="1024" height="1280" loading="lazy">
+        <img src="assets/media/essence-watch.webp?v=3" srcset="assets/media/essence-watch-sm.webp?v=3 900w, assets/media/essence-watch.webp?v=3 1024w" sizes="(max-width: 900px) 90vw, 40vw" alt="Relógio ORBE em ouro rosé com mostrador marfim e pulseira de couro marrom costurada à mão" width="1024" height="1280" loading="lazy">
       </figure>
       <div class="essence__copy">
         <h2 class="h2" id="essence-title" data-split>Feito para uma pessoa só.</h2>
@@ -170,8 +199,15 @@
     <section class="collections" id="colecoes" data-chapter="colecoes" aria-labelledby="coll-title">
       <header class="sec-head">
         <h2 class="h2" id="coll-title" data-split>Três coleções, um ponto de partida.</h2>
+        <div class="coll-nav" role="group" aria-label="Navegar pelas coleções">
+          <p class="coll-nav__hint" id="collHint">Role para ver as três</p>
+          <div class="coll-nav__bar" aria-hidden="true"><i id="collBar"></i></div>
+          <p class="coll-nav__now" id="collNow" aria-live="polite">1 de 3 · Maré</p>
+          <button type="button" class="coll-nav__btn" id="collPrev" aria-label="Coleção anterior" disabled><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M16 5H2M6 1L2 5l4 4" fill="none" stroke="currentColor"/></svg></button>
+          <button type="button" class="coll-nav__btn" id="collNext" aria-label="Próxima coleção"><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor"/></svg></button>
+        </div>
       </header>
-      <div class="coll-track">
+      <div class="coll-track" id="collTrack">
         <article class="coll" data-coll="mare">
           <div class="coll__img"><img src="assets/media/models/mare-300.webp" alt="" data-shot width="640" height="800"></div>
           <div class="coll__txt">
@@ -211,7 +247,7 @@
         </video>
         <div class="film__shade" aria-hidden="true"></div>
         <div class="film__copy">
-          <h2 class="display display--md" id="film-title" data-split>Visto de perto,<br>sem esconder nada.</h2>
+          <h2 class="display display--md" id="film-title" data-split>Visto de perto, <br>sem esconder nada.</h2>
           <div class="film__row">
             <p class="stat"><strong>0,01 mm</strong><span>tolerância de ajuste</span></p>
             <button class="btn btn--glass" type="button" id="filmBtn" aria-pressed="false">Pausar filme</button>
@@ -234,7 +270,7 @@
       <div class="config__panel">
         <h2 class="h2" id="cfg-title">Monte o seu ORBE.</h2>
 
-        <form id="cfgForm" class="cfg" novalidate>
+        <form id="cfgForm" class="cfg" novalidate autocomplete="off">
           <fieldset class="opt">
             <legend>Modelo</legend>
             <div class="seg">
@@ -242,6 +278,11 @@
               <label><input type="radio" name="model" value="mergulhador"><span>Mergulhador</span></label>
               <label><input type="radio" name="model" value="cronografo"><span>Cronógrafo</span></label>
             </div>
+            <dl class="ficha">
+              <div><dt>Resistência à água</dt><dd id="fichaWater"></dd></div>
+              <div><dt>Fundo da caixa</dt><dd id="fichaBack"></dd></div>
+              <div><dt>Calibre</dt><dd id="fichaCal"></dd></div>
+            </dl>
           </fieldset>
           <fieldset class="opt">
             <legend>Caixa <output data-val="case">Aço</output></legend>
@@ -267,8 +308,10 @@
               <label><input type="radio" name="strap" value="couro" checked><span>Couro<small>incluso</small></span></label>
               <label><input type="radio" name="strap" value="borracha"><span>Borracha<small>+R$ 350</small></span></label>
               <label><input type="radio" name="strap" value="nato"><span>NATO<small>+R$ 480</small></span></label>
-              <label><input type="radio" name="strap" value="aco"><span>Aço<small>+R$ 1.200</small></span></label>
+              <label><input type="radio" name="strap" value="metal"><span>Metálica<small id="metalPrice">+R$ 1.200</small></span></label>
             </div>
+            <p class="note" id="strapNote"></p>
+            <p class="warn" id="strapWarn" role="status"></p>
           </fieldset>
           <fieldset class="opt">
             <legend>Tamanho</legend>
@@ -277,6 +320,7 @@
               <label><input type="radio" name="size" value="39"><span>39 mm</span></label>
               <label><input type="radio" name="size" value="42" checked><span>42 mm</span></label>
             </div>
+            <p class="note" id="sizeNote"></p>
           </fieldset>
           <div class="opt">
             <label class="opt__lbl" for="engrave">Gravação no fundo <span id="engraveCount">0/24</span></label>
@@ -294,17 +338,25 @@
               <div><dt>Parcelas</dt><dd id="cfgInst"></dd></div>
             </dl>
           </div>
-          <a class="btn btn--solid btn--wide" id="cfgWhats" href="#" target="_blank" rel="noopener">Pedir este relógio no WhatsApp</a>
-          <p class="note">Valores de conceito. O pedido abre uma conversa: nada é cobrado aqui.</p>
+          <p class="sum__parts" id="cfgParts"></p>
+          <p class="sum__water"><span>Água</span> <span id="cfgWater"></span></p>
+          <button class="btn btn--solid btn--wide" id="cfgWhats" type="button" aria-haspopup="dialog">Pedir este relógio no WhatsApp</button>
+          <p class="note">Valores de conceito. O botão mostra a mensagem do pedido: nada é enviado nem cobrado.</p>
         </div>
+      </div>
+
+      <!-- celular: preço e pedido sempre à mão enquanto o configurador está na tela -->
+      <div class="cfgbar" id="cfgBar" aria-hidden="true" inert>
+        <p><strong id="barTotal"></strong><span id="barPiece"></span></p>
+        <button class="btn btn--solid" id="barWhats" type="button" aria-haspopup="dialog">Pedir</button>
       </div>
     </section>
 
     <!-- 06 · Movimento -->
     <section class="movement" id="movimento" data-chapter="movimento" aria-labelledby="mv-title">
       <div class="movement__copy">
-        <h2 class="display display--md" id="mv-title" data-split>O tempo,<br>por dentro.</h2>
-        <p class="body">O calibre ORB-01 é automático, com rotor em tom de ouro rosé visível pelo fundo de safira. Cada movimento é desmontado, limpo, lubrificado e regulado na nossa bancada antes de entrar na caixa.</p>
+        <h2 class="display display--md" id="mv-title" data-split>O tempo, <br>por dentro.</h2>
+        <p class="body">O calibre ORB-01 é automático, com rotor em tom de ouro rosé. No Clássico e no Cronógrafo, ele fica à vista pelo fundo de safira. O Mergulhador tem fundo de metal rosqueado, que segura os 300 m. Cada movimento é desmontado, limpo, lubrificado e regulado na nossa bancada antes de entrar na caixa.</p>
         <dl class="specs specs--col">
           <div><dt>Frequência</dt><dd>28.800 alternâncias/h</dd></div>
           <div><dt>Reserva de marcha</dt><dd>72 horas</dd></div>
@@ -317,7 +369,7 @@
             <text><textPath href="#sealPath">RESERVA DE MARCHA · RESERVA DE MARCHA · RESERVA DE MARCHA ·</textPath></text></svg>
           <strong>72<small>h</small></strong>
         </div>
-        <figure class="movement__photo"><img src="assets/media/movement.webp" srcset="assets/media/movement-sm.webp 900w, assets/media/movement.webp 1536w" sizes="(max-width: 900px) 100vw, 55vw" alt="Movimento automático visto pelo fundo de safira: rotor em tom de ouro rosé, pontes com listras e rubis" loading="lazy" width="1536" height="1024"></figure>
+        <figure class="movement__photo"><img src="assets/media/movement.webp?v=3" srcset="assets/media/movement-sm.webp?v=3 900w, assets/media/movement.webp?v=3 1536w" sizes="(max-width: 900px) 100vw, 55vw" alt="Movimento automático visto pelo fundo de safira: rotor em meia-lua de ouro rosé na metade de baixo, balanço, pontes listradas e rubis na de cima" loading="lazy" width="1536" height="1024"></figure>
       </div>
     </section>
 
@@ -325,9 +377,9 @@
     <section class="atelier" id="atelier" data-chapter="atelier" data-theme="light" aria-labelledby="at-title">
       <p class="atelier__year" aria-hidden="true">2026</p>
       <div class="atelier__head">
-        <h2 class="display display--md" id="at-title" data-split>Uma bancada,<br>duas mãos.</h2>
+        <h2 class="display display--md" id="at-title" data-split>Uma bancada, <br>duas mãos.</h2>
       </div>
-      <figure class="atelier__circle"><img src="assets/media/atelier-hands.webp" srcset="assets/media/atelier-hands-sm.webp 900w, assets/media/atelier-hands.webp 1536w" sizes="(max-width: 900px) 90vw, 42vw" alt="Mãos de relojoeiro montando um movimento com pinça sob a luz de uma luminária" loading="lazy" width="1536" height="1024"></figure>
+      <figure class="atelier__circle"><img src="assets/media/atelier-hands.webp?v=3" srcset="assets/media/atelier-hands-sm.webp?v=3 900w, assets/media/atelier-hands.webp?v=3 1264w" sizes="(max-width: 900px) 90vw, 42vw" alt="Mãos de relojoeiro ajustando um movimento com pinça sobre a bancada de madeira, sob a luz de uma luminária" loading="lazy" width="1264" height="848"></figure>
       <div class="atelier__txt">
         <p class="body">Em João Pessoa, numa sala com luz de janela e cheiro de óleo fino. Montamos poucos relógios por mês, porque cada um passa pelas mesmas mãos do começo ao fim: do desenho à última volta do parafuso.</p>
         <ol class="timeline">
@@ -341,28 +393,28 @@
     <!-- 08 · Detalhes: lista numerada com imagem por item -->
     <section class="details" id="detalhes" data-chapter="atelier" data-theme="light" aria-labelledby="dt-title">
       <div class="details__media" aria-hidden="true">
-        <img src="assets/media/bezel.webp" alt="" class="is-on" data-detail-img="0" width="1024" height="1024" loading="lazy">
+        <img src="assets/media/bezel.webp?v=3" alt="" class="is-on" data-detail-img="0" width="1024" height="1280" loading="lazy">
         <img src="assets/media/macro-crown.webp" alt="" data-detail-img="1" width="1536" height="1024" loading="lazy">
-        <img src="assets/media/strap-stitch.webp" alt="" data-detail-img="2" width="1024" height="1280" loading="lazy">
+        <img src="assets/media/strap-stitch.webp?v=3" alt="" data-detail-img="2" width="928" height="1152" loading="lazy">
         <img src="assets/media/case-polish.webp" alt="" data-detail-img="3" width="1024" height="1280" loading="lazy">
       </div>
       <div class="details__list">
         <h2 class="h2" id="dt-title" data-split>Cada peça, à vista.</h2>
         <div class="acc" data-acc>
           <div class="acc__item is-open">
-            <h3><button type="button" aria-expanded="true" aria-controls="acc-0" id="acc-b0"><span>01</span>Luneta em cerâmica</button></h3>
+            <h3><button type="button" aria-expanded="true" aria-controls="acc-0" id="acc-b0"><span>01</span>Luneta em cerâmica<i class="pm" aria-hidden="true"></i></button></h3>
             <div class="acc__body" id="acc-0" role="region" aria-labelledby="acc-b0"><p>Escala de minutos gravada e preenchida, que não desbota no sol nem risca no dia a dia. Gira só num sentido, como pede um mergulho.</p></div>
           </div>
           <div class="acc__item">
-            <h3><button type="button" aria-expanded="false" aria-controls="acc-1" id="acc-b1"><span>02</span>Coroa serrilhada</button></h3>
+            <h3><button type="button" aria-expanded="false" aria-controls="acc-1" id="acc-b1"><span>02</span>Coroa serrilhada<i class="pm" aria-hidden="true"></i></button></h3>
             <div class="acc__body" id="acc-1" role="region" aria-labelledby="acc-b1" hidden><p>Serrilha fina para dar corda com a ponta dos dedos. No Mergulhador, ela é rosqueada e protegida pelos ombros da caixa.</p></div>
           </div>
           <div class="acc__item">
-            <h3><button type="button" aria-expanded="false" aria-controls="acc-2" id="acc-b2"><span>03</span>Couro costurado à mão</button></h3>
+            <h3><button type="button" aria-expanded="false" aria-controls="acc-2" id="acc-b2"><span>03</span>Couro costurado à mão<i class="pm" aria-hidden="true"></i></button></h3>
             <div class="acc__body" id="acc-2" role="region" aria-labelledby="acc-b2" hidden><p>Couro italiano com ponto selado e linha encerada. Leva uma tarde por pulseira e fica mais bonito com o uso.</p></div>
           </div>
           <div class="acc__item">
-            <h3><button type="button" aria-expanded="false" aria-controls="acc-3" id="acc-b3"><span>04</span>Polimento alternado</button></h3>
+            <h3><button type="button" aria-expanded="false" aria-controls="acc-3" id="acc-b3"><span>04</span>Polimento alternado<i class="pm" aria-hidden="true"></i></button></h3>
             <div class="acc__body" id="acc-3" role="region" aria-labelledby="acc-b3" hidden><p>Faces escovadas e chanfros espelhados, feitos na roda de algodão. É esse contraste que faz a caixa brilhar só quando a luz bate certo.</p></div>
           </div>
         </div>
@@ -388,15 +440,16 @@
         <h2 class="h2" id="sv-title" data-split>Revisão: seu relógio volta como saiu.</h2>
         <p class="body">Revisão e manutenção para ORBE e também para automáticos de outras marcas. Diga o que precisa e combinamos o dia pelo WhatsApp.</p>
         <ul class="svc-list">
-          <li><span>Revisão completa</span><span>a cada 4 a 5 anos</span></li>
-          <li><span>Teste de vedação</span><span>uma vez por ano</span></li>
-          <li><span>Polimento da caixa</span><span>quando quiser</span></li>
-          <li><span>Troca de pulseira</span><span>na hora</span></li>
+          <li><span>Revisão completa</span><span>a cada 4 a 5 anos<strong>R$ 890 a R$ 1.490</strong></span></li>
+          <li><span>Teste de vedação</span><span>uma vez por ano<strong>R$ 120 a R$ 180</strong></span></li>
+          <li><span>Polimento da caixa</span><span>quando quiser<strong>R$ 280 a R$ 450</strong></span></li>
+          <li><span>Troca de pulseira</span><span>na hora<strong>R$ 60 a R$ 120</strong></span></li>
         </ul>
+        <p class="note">Faixas de conceito. A troca não inclui a pulseira nova.</p>
       </div>
       <form class="form" id="svcForm" novalidate>
         <fieldset class="opt">
-          <legend>Serviço</legend>
+          <legend>Serviço <output id="svcPrice"></output></legend>
           <div class="seg seg--2">
             <label><input type="radio" name="svc" value="Revisão completa" checked><span>Revisão completa</span></label>
             <label><input type="radio" name="svc" value="Teste de vedação"><span>Teste de vedação</span></label>
@@ -414,7 +467,7 @@
           <input class="field" id="svcName" type="text" autocomplete="name">
           <p class="err" id="svcNameErr" hidden>Escreva seu nome para a mensagem.</p>
         </div>
-        <button class="btn btn--solid btn--wide" type="submit">Agendar revisão no WhatsApp</button>
+        <button class="btn btn--solid btn--wide" type="submit" aria-haspopup="dialog">Agendar revisão no WhatsApp</button>
       </form>
     </section>
 
@@ -449,7 +502,7 @@
       <div class="booking__copy">
         <h2 class="h2" id="bk-title" data-split>Atendimento privado: uma hora só sua.</h2>
         <p class="body">No atelier, experimente as caixas no pulso, veja os mostradores na luz do dia e saia com a configuração pronta. Também atendemos por vídeo.</p>
-        <p class="note">Terça a sábado, das 10h às 18h. Endereço fictício.</p>
+        <p class="note">Terça a sábado, das 10h às 18h, exceto feriados. Endereço fictício.</p>
       </div>
       <form class="form" id="bkForm" novalidate>
         <fieldset class="opt">
@@ -480,11 +533,19 @@
             <p class="err" id="bkPhoneErr" hidden>Informe um número com DDD.</p>
           </div>
         </div>
+        <div class="bk__sum" id="bkSum" aria-live="polite">
+          <p class="opt__lbl">Sua escolha</p>
+          <dl>
+            <div><dt>Dia</dt><dd id="sumDay"></dd></div>
+            <div><dt>Hora</dt><dd id="sumTime"></dd></div>
+            <div><dt>Formato</dt><dd id="sumMode"></dd></div>
+          </dl>
+        </div>
         <button class="btn btn--solid btn--wide" type="submit">Reservar horário</button>
         <div class="bk__ok" id="bkConfirm" tabindex="-1" hidden>
           <p class="eyebrow">Horário separado</p>
           <pre id="bkMsg"></pre>
-          <a class="btn btn--solid" id="bkWhats" href="#" target="_blank" rel="noopener">Confirmar no WhatsApp</a>
+          <button class="btn btn--solid" id="bkWhats" type="button" aria-haspopup="dialog">Confirmar no WhatsApp</button>
         </div>
       </form>
     </section>
@@ -492,10 +553,10 @@
     <!-- 14 · Final: o relógio que você montou volta ao centro -->
     <section class="finale" id="final" data-chapter="agendar" aria-labelledby="fn-title">
       <figure class="finale__media">
-        <img src="assets/media/finale-bench.webp" srcset="assets/media/finale-bench-sm.webp 900w, assets/media/finale-bench.webp 1536w" sizes="100vw" alt="Relógio ORBE pronto sobre a bancada do relojoeiro, ao lado de pinça, lupa e uma luminária acesa" width="1536" height="1024" loading="lazy">
+        <img src="assets/media/finale-bench.webp?v=3" srcset="assets/media/finale-bench-sm.webp?v=3 900w, assets/media/finale-bench.webp?v=3 1536w" sizes="100vw" alt="Relógio ORBE em aço, mostrador azul-noite com data às 3 horas, pronto sobre a bancada, entre pinça, lupa e uma luminária acesa" width="1536" height="1024" loading="lazy">
       </figure>
       <div class="finale__copy">
-        <h2 class="display" id="fn-title" data-split>Seu tempo começa<br>na bancada.</h2>
+        <h2 class="display" id="fn-title" data-split>Seu tempo começa <br>na bancada.</h2>
         <div class="cta cta--center">
           <a class="btn btn--solid" href="#configurador">Configurar meu relógio</a>
           <a class="btn btn--line" href="#agendar">Atendimento privado</a>
@@ -512,7 +573,7 @@
         <li><a href="#configurador">Configurar</a></li>
         <li><a href="#revisao">Revisão</a></li>
         <li><a href="#agendar">Atendimento privado</a></li>
-        <li><a href="#" data-whats="Olá, ORBE! Quero conversar sobre um relógio.">WhatsApp</a></li>
+        <li><button type="button" data-whats="Olá, ORBE! Quero conversar sobre um relógio." aria-haspopup="dialog">WhatsApp</button></li>
       </ul>
       <address>Av. do Atelier, 100 · João Pessoa, PB<br>Terça a sábado, 10h–18h<br><small>(endereço fictício)</small></address>
     </div>
@@ -523,11 +584,21 @@
     </div>
   </footer>
 
+  <!-- Demonstração do WhatsApp: mostra a mensagem que seria enviada; nada sai do site -->
+  <dialog class="demo" id="demo" aria-labelledby="demoTitle" data-lenis-prevent>
+    <button class="demo__x" type="button" id="demoClose" aria-label="Fechar"></button>
+    <p class="seal-tag seal-tag--sm">Demonstração</p>
+    <h2 class="h3" id="demoTitle">A mensagem que chegaria ao atelier.</h2>
+    <pre class="demo__msg" id="demoMsg" tabindex="0" aria-label="Mensagem montada"></pre>
+    <button class="btn btn--solid btn--wide" type="button" id="demoCopy">Copiar mensagem</button>
+    <p class="note">A ORBE é uma marca fictícia de portfólio. Nenhuma mensagem é enviada.</p>
+  </dialog>
+
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/SplitText.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="js/scene.js?v=2" defer></script>
-  <script src="js/main.js?v=2" defer></script>
+  <script src="js/scene.js?v=3" defer></script>
+  <script src="js/main.js?v=3" defer></script>
 </body>
 </html>

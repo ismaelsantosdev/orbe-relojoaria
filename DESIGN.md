@@ -32,6 +32,10 @@ Copper is the only accent.
 - 3D watch: `src/scene.js`. Sections mark `[data-watch-slot]` boxes (width = case diameter, `data-rot` = angle). The watch flies to the slot nearest the viewport center and fades out where there is none.
 - Product photos for collections are rendered from the same 3D model (`assets/media/models`).
 
+- Case back: `yawTarget` in `src/scene.js` is the only front/back state; the button label follows `onFace`.
+- Concept seal (`.seal-tag`) sits in the header; every WhatsApp button opens the `#demo` dialog.
+- Uppercase titles use line-height 1.16 to 1.18 so accents never clip.
+
 ## Motion
 - Lenis smooth scroll plus GSAP ScrollTrigger, `expo.out` entrances.
 - Titles rise line by line from a mask (SplitText).
